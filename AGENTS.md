@@ -13,8 +13,8 @@ Personal portfolio of Javier Fidalgo Saeta (architect / BIM specialist), publish
 - Hand-written HTML + CSS: no build step, no frameworks, no npm dependencies.
 - `index.html` (Spanish, served at `/`) and `en/index.html` (English, served at `/en/`) hold the content. `styles.css` holds the styles and `script.js` the nav highlight, both shared by the two pages.
 - Assets (images and PDFs) live in `public/`.
-- Icons: the few Font Awesome Free icons in use are embedded in `styles.css` as CSS masks (`fa-*` classes, no CDN). To add one, copy its SVG from Font Awesome Free into a new `.fa-<name>` rule.
-- Font: Inter from Google Fonts.
+- Icons: the few Font Awesome Free icons in use are embedded in `styles.css` as CSS masks (`fa-*` classes, no CDN). To add one, copy its SVG from Font Awesome Free into a new `.fa-<name>` rule. The social icons in the header work the same way (`.social-icon-<name>`).
+- Font: Inter, self-hosted in `public/font-inter-*.woff2` (Latin and Latin Extended subsets, normal and italic, the variable files Google Fonts serves) and declared with `@font-face` in `styles.css`. Do not load it from Google Fonts: that sends every visitor's IP to Google. `public/font-inter-license.txt` is the font's license and must stay next to the files.
 
 ## Deployment
 
@@ -25,14 +25,22 @@ Personal portfolio of Javier Fidalgo Saeta (architect / BIM specialist), publish
 ## Conventions
 
 - **File names in `public/`: always lowercase kebab-case** (`img-pyrevit-jfs-tools.png`). GitHub Pages is case-sensitive and Windows is not, so a casing mistake works locally and 404s online.
-- Prefixes: `img-` for project images, `pdf-` for project documents, `cert-` for certificates.
+- Prefixes: `img-` for project images, `pdf-` for project documents, `cert-` for certificates, `font-` for fonts.
 - In visible text, use each brand's official spelling (`pyRevit`, `Revit`, `Rhino`, `Grasshopper`).
+
+## Markup
+
+- Each section's entries are an `<ol class="contents">` of `<li class="card">`.
+- Tags are `<ul class="tag-list">` with one `<li class="tag">` each.
+- A card's document and video links are `<ul class="card-links">`, each `<li><a class="anchor-text card-link"><i class="fa-..."></i> Text</a></li>`. Links inside a paragraph use only `anchor-text`.
+- Use `<em>` for italics, never `<i>`: `<i>` is reserved for icons and is styled as one.
 
 ## Privacy and search engines
 
 - Before publishing a document, check it for personal data beyond the name and the public email: date or place of birth, ID numbers, handwritten signatures, home address, phone. Redact it and flatten the page to an image so the hidden data cannot be recovered.
 - Before publishing a photo, strip its EXIF metadata: phone photos record the GPS location where they were taken.
 - The GitHub repo is public: deleting a file from the site does not remove it from the git history. Sensitive files must also be purged from the history.
+- Known and accepted: old versions of the personal photo (`public/img-secret-cris.jpg`, later `public/img-loved-ones.jpg`) in the git history still carry GPS data. The photo was taken on a trip, so the owner does not mind the location being public. Do not flag it or rewrite history for it.
 - Every PDF needs a descriptive `Title` in its metadata. Google uses it as the search result title; without it, image-only PDFs get whatever text Google OCRs from the page.
 - Files that must stay out of search results go in `robots.txt`. Never list a file that was already indexed and has since been deleted: Google has to crawl its 404 to drop it.
 - `sitemap.xml` lists both pages and every PDF. When you add, remove or change one of them, update the sitemap and its `<lastmod>` date, so Google knows to recrawl it.
