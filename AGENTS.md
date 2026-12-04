@@ -21,6 +21,7 @@ Personal portfolio of Javier Fidalgo Saeta (architect / BIM specialist), publish
 - GitHub Pages serves the `main` branch directly. Pushing to `main` publishes the site within about a minute.
 - Never push without the user's explicit confirmation.
 - `CNAME` sets the custom domain: do not modify it.
+- GitHub Pages lets browsers cache files for 10 minutes. Both pages load `styles.css?v=<date>` and `script.js?v=<date>`: whenever you change `styles.css` or `script.js`, set that date to today in both pages, or returning visitors get the new HTML with the old stylesheet and the page breaks.
 
 ## Conventions
 
