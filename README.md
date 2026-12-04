@@ -14,7 +14,7 @@ Source code of [javierfidalgosaeta.com](https://javierfidalgosaeta.com), my port
 - **Responsive.** On wide screens the header stays fixed beside the content and its navigation highlights the section in view; on phones the page becomes a single column.
 - **Accessible.** Visible keyboard focus, labelled icon links, section titles kept for screen readers, and smooth scrolling only for visitors who have not asked for reduced motion.
 - **Search and sharing metadata.** Description, Open Graph preview card, schema.org structured data, `sitemap.xml` and `robots.txt`.
-- **Self-contained icons.** The few Font Awesome Free icons in use are embedded in the stylesheet as CSS masks, with no icon font or CDN.
+- **No third-party requests.** The icons are embedded in the stylesheet as CSS masks and the Inter font is served from the site itself, with no icon font, CDN or Google Fonts.
 
 ## Project structure
 
@@ -23,7 +23,7 @@ index.html     Spanish page (/)
 en/index.html  English page (/en/)
 styles.css     Styles shared by both pages
 script.js      Navigation highlight shared by both pages
-public/        Project images, project documents (PDF) and certificates
+public/        Project images, project documents (PDF), certificates and fonts
 sitemap.xml    Both pages and every PDF, for search engines
 robots.txt     Crawling rules and sitemap location
 CNAME          Custom domain for GitHub Pages
@@ -52,7 +52,7 @@ GitHub Pages serves the `main` branch directly, so every push to `main` is publi
 
 - Design reference: the portfolio of [Brittany Chiang](https://brittanychiang.com/).
 - Built with the help of the [HTML+CSS course](https://www.youtube.com/watch?v=Eb3lOiukwAQ) by [James McArthur](https://github.com/jamezmca).
-- Typeface: [Inter](https://rsms.me/inter/), by Rasmus Andersson, served by Google Fonts.
+- Typeface: [Inter](https://rsms.me/inter/), by Rasmus Andersson, under the SIL Open Font License, self-hosted.
 - Icons: [Font Awesome Free](https://fontawesome.com/), under CC BY 4.0.
 
 ## License

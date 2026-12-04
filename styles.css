@@ -1,9 +1,48 @@
+/* Inter (https://rsms.me/inter/, SIL Open Font License, see public/font-inter-license.txt):
+   the same variable font files and Latin subsets Google Fonts serves, hosted here
+   so visitors' browsers make no request to Google. */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("public/font-inter-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("public/font-inter-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("public/font-inter-italic-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("public/font-inter-italic-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
     --background-color: #0f172a;
     --letter-color: #94a3b8;
     --accent-color: #5eead4;
     --highlight-color: #e2e8f0;
-    --accent-background:rgba(45, 212, 191, 0.1);
+    --accent-background: rgba(45, 212, 191, 0.1);
     --divider-color: rgba(148, 163, 184, 0.2);
 }
 
@@ -36,13 +75,10 @@ body {
     position: absolute;
     top: 2rem;
     left: 2rem;
-    background: none;
-    border: none;
     color: var(--letter-color);
     font-size: 0.9rem;
     font-weight: 200;
     text-transform: uppercase;
-    cursor: pointer;
     transition-duration: 200ms;
     z-index: 100;
 }
@@ -56,27 +92,17 @@ p {
 }
 
 a {
-    text-decoration: none
+    text-decoration: none;
 }
 
-p::selection,
-h1::selection,
-h2::selection,
-h3::selection,
-h4::selection,
-h5::selection,
-h6::selection,
-img::selection,
-button::selection {
+ul,
+ol {
+    list-style: none;
+}
+
+::selection {
     background: var(--accent-color);
     color: var(--background-color);
-}
-
-header,
-main,
-footer {
-    position: relative;
-    z-index: 10;
 }
 
 header {
@@ -138,7 +164,6 @@ nav {
 
 .social-link {
     color: inherit;
-    text-decoration: none;
     transition-duration: 200ms;
 }
 
@@ -147,11 +172,31 @@ nav {
     color: var(--highlight-color);
 }
 
-.social-links-container .social-link svg {
+/* Social icons, drawn as CSS masks so they take the link color */
+.social-icon {
+    display: inline-block;
     width: 25px;
     height: 25px;
     vertical-align: middle;
-    fill: currentColor; /* Makes the SVG use the link color */
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.social-icon-linkedin {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(3.795713,0,0,3.795713,-214.628314,-214.628314)'%3E%3Cpath d='M512,96L127.9,96C110.3,96 96,110.5 96,128.3L96,511.7C96,529.5 110.3,544 127.9,544L512,544C529.6,544 544,529.5 544,511.7L544,128.3C544,110.5 529.6,96 512,96ZM231.5,480L165,480L165,266.2L231.5,266.2L231.5,480ZM198.2,160C219.5,160 236.7,177.2 236.7,198.5C236.7,219.8 219.5,237 198.2,237C176.9,237 159.7,219.8 159.7,198.5C159.7,177.2 176.9,160 198.2,160ZM480.3,480L413.9,480L413.9,376C413.9,351.2 413.4,319.3 379.4,319.3C344.8,319.3 339.5,346.3 339.5,374.2L339.5,480L273.1,480L273.1,266.2L336.8,266.2L336.8,295.4L337.7,295.4C346.6,278.6 368.3,260.9 400.6,260.9C467.8,260.9 480.3,305.2 480.3,362.8L480.3,480Z' style='fill-rule:nonzero;'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.social-icon-github {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(3.830616,0,0,3.830616,-225.797008,-225.797008)'%3E%3Cpath d='M316.8,72C178.1,72 72,177.3 72,316C72,426.9 141.8,521.8 241.5,555.2C254.3,557.5 258.8,549.6 258.8,543.1C258.8,536.9 258.5,502.7 258.5,481.7C258.5,481.7 188.5,496.7 173.8,451.9C173.8,451.9 162.4,422.8 146,415.3C146,415.3 123.1,399.6 147.6,399.9C147.6,399.9 172.5,401.9 186.2,425.7C208.1,464.3 244.8,453.2 259.1,446.6C261.4,430.6 267.9,419.5 275.1,412.9C219.2,406.7 162.8,398.6 162.8,302.4C162.8,274.9 170.4,261.1 186.4,243.5C183.8,237 175.3,210.2 189,175.6C209.9,169.1 258,202.6 258,202.6C278,197 299.5,194.1 320.8,194.1C342.1,194.1 363.6,197 383.6,202.6C383.6,202.6 431.7,169 452.6,175.6C466.3,210.3 457.8,237 455.2,243.5C471.2,261.2 481,275 481,302.4C481,398.9 422.1,406.6 366.2,412.9C375.4,420.8 383.2,435.8 383.2,459.3C383.2,493 382.9,534.7 382.9,542.9C382.9,549.4 387.5,557.3 400.2,555C500.2,521.8 568,426.9 568,316C568,177.3 455.5,72 316.8,72Z' style='fill-rule:nonzero;'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.social-icon-sketchfab {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(0.949993,0,0,0.949993,50.007319,50.007319)'%3E%3Cpath d='M1000,0C447.68,0 0,447.72 0,1000C0,1552.28 447.68,2000 1000,2000C1552.32,2000 2000,1552.28 2000,1000C2000,447.72 1552.4,0 1000,0ZM913.12,1595.07L482,1346.21L482,844.21L913.12,1077L913.12,1595.07ZM989.92,958.88L479.84,688.5L989.92,394L1500.08,688.5L989.92,958.88ZM1500.4,1347.17L1070.88,1595.17L1070.88,1079L1500.4,847L1500.4,1347.17Z' style='fill-rule:nonzero;'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.social-icon-youtube {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' style='fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;'%3E%3Cg transform='matrix(3.661662,0,0,3.661662,-172.098133,-171.731966)'%3E%3Cpath d='M581.7,188.1L581.8,188.1C593.2,231 593.2,320.4 593.2,320.4C593.2,320.4 593.2,409.8 581.8,452.7C575.5,476.3 557,494.2 533.5,500.5C490.9,512 320.1,512 320.1,512C320.1,512 149.3,512 106.7,500.5C83.2,494.2 64.7,476.3 58.4,452.7C47,409.8 47,320.4 47,320.4C47,320.4 47,231 58.4,188.1C64.7,164.4 83.2,145.8 106.7,139.5C149.3,128 320.1,128 320.1,128C320.1,128 490.9,128 533.4,139.5C556.9,145.8 575.5,164.4 581.7,188.1ZM253.75,417.358L424.846,320L253.75,222.642L253.75,417.358Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 
@@ -218,7 +263,6 @@ section h2 {
 
 .anchor-text {
     color: var(--highlight-color);
-    text-decoration: none;
     transition-duration: 200ms;
 }
 
@@ -229,9 +273,8 @@ a:focus-visible > .card-header {
 }
 
 .anchor-text-secret {
-    /* Remove the link color and underline */
+    /* Remove the link color */
     color: inherit;
-    text-decoration: none;
 
     /* IMPORTANT: show the text cursor instead of the pointer hand */
     cursor: text;
@@ -260,14 +303,9 @@ a:focus-visible > .card-header {
     scroll-margin-top: 6rem;
 }
 
-.card-header:hover i {
-    transform: translateY(-0.3rem);
-}
-
 .card-header i {
     font-size: 0.8rem;
     padding-left: 0.3rem;
-    transition: transform 200ms;
 }
 
 .no-break {
@@ -301,25 +339,22 @@ a:focus-visible > .card-header {
     font-size: 1.1rem;
 }
 
-.card-links-container {
+.card-links {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-.card-link:hover i {
-    transform: translateY(-0.3rem);
+.card-link {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.5rem;
 }
 
 .card-link i {
     color: var(--letter-color);
     font-size: 0.8rem;
     padding-right: 1.3rem;
-    transition: transform 200ms;
-}
-
-.italic {
-    font-style: italic;
 }
 
 /* Icons: Font Awesome Free 7.0.1 SVGs (https://fontawesome.com, icons under CC BY 4.0)
@@ -379,7 +414,23 @@ a:focus-visible > .card-header {
     color: inherit;
 }
 
-.tag-container {
+/* Icons inside links lift on hover and keyboard focus */
+.card-header i,
+.card-link i,
+footer i {
+    transition: transform 200ms;
+}
+
+a:hover .card-header i,
+a:focus-visible .card-header i,
+.card-link:hover i,
+.card-link:focus-visible i,
+footer a:hover i,
+footer a:focus-visible i {
+    transform: translateY(-0.3rem);
+}
+
+.tag-list {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -390,10 +441,8 @@ a:focus-visible > .card-header {
     padding: 0.25rem 0.5rem;
     border-radius: 1rem;
     background: var(--accent-background);
-}
-
-.tag p {
     font-size: 0.8rem;
+    line-height: 1.5rem;
 }
 
 .project-image-container {
@@ -427,15 +476,7 @@ footer p {
 footer i {
     font-size: 0.8rem;
     padding-left: 0.1rem;
-    transition: transform 200ms;
 }
-
-footer a:hover i {
-    transform: translateY(-0.3rem);
-}
-
-
-
 
 @media (min-width: 640px) {
 
@@ -461,9 +502,7 @@ footer a:hover i {
     body {
         grid-template-columns: 2fr 3fr;
         gap: 5rem;
-        padding: 4rem 4rem;
-        padding-top: 0;
-        padding-bottom: 0;
+        padding: 0 4rem;
     }
 
     .language-toggle {
@@ -476,7 +515,6 @@ footer a:hover i {
         top: 0;
         height: 100vh;
         padding-bottom: 5rem;
-        max-width: 480px;
         width: 100%;
         padding-top: 6rem;
     }
@@ -507,7 +545,7 @@ footer a:hover i {
         gap: 0.5rem;
     }
 
-    .line {
+    .nav-line {
         display: inline-block;
         height: 1px;            /* Line thickness */
         background-color: var(--letter-color);
@@ -516,23 +554,23 @@ footer a:hover i {
         transition: width 200ms ease, opacity 200ms ease;
     }
 
-    .text {
+    .nav-text {
         color: var(--letter-color);
     }
 
-    nav a:hover .line,
-    nav a:focus-visible .line {
+    nav a:hover .nav-line,
+    nav a:focus-visible .nav-line {
         width: 120px;           /* Expanded length */
         opacity: 1;             /* Fully visible */
     }
 
-    .anchor-text.active .line {
+    .anchor-text.active .nav-line {
         background-color: var(--highlight-color);
         width: 120px;           /* Expanded length */
         opacity: 1;             /* Fully visible */
     }
 
-    .anchor-text.active .text {
+    .anchor-text.active .nav-text {
         color: var(--highlight-color);
     }
 
